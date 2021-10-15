@@ -41,62 +41,85 @@ sudo docker pull ubuntu:xenial
 > you need VPN to pull docker containders.  
   
 ## run docker as admin
-`sudo chmod 777 /var/run/docker.socket`
+```
+sudo chmod 777 /var/run/docker.socket
+```
 
 ## permanent permission
 go to `/usr/lib/tmpfiles.d/home.conf`, place a comment before the line `q /srv 0755 - - -`  
 
 ## commit
-`docker commit [container id] [new image name]`  
-
+```
+docker commit [container id] [new image name]
+``` 
 > it creates a new image with "new image name". if you enter an existing name, it is overwritten.  
   
 ## save
-`docker save [image name] > [new_file.tar]`  
-
+```
+docker save [image name] > [new_file.tar]
+```  
 or for more compression:  
-`docker save [image name] | gzip > [new_file.tar.gz]`  
+```
+docker save [image name] | gzip > [new_file.tar.gz]
+```
 > you should save it somewhere else like: /home/davood/Desktop/
 
 ## lists
 show images lists:  
-`docker images`  
-  
+```
+docker images
+```   
 show running containers lists:  
-`docker ps`  
+```
+docker ps
+```  
 show all existing containers:  
-`docker ps -a`  
-  
+```
+docker ps -a
+```
 ## load
-`docker load < [image file.tar.gz]`  
-  
+```
+docker load < [image file.tar.gz]
+```  
 ## run
-`docker run -it [image name]`  
-  
+```
+docker run -it [image name]
+```  
 ## removes 
 remove images:  
-`docker rmi [image name] -f`  
-
+```
+docker rmi [image name] -f
+```  
 remove all images:  
-`docker rmi $(docker images -a -q)`
-  
+```
+docker rmi $(docker images -a -q)
+```  
 remove all stopped containers:   
-`docker rm $(docker ps -a -f status=exited -q)`   
-   
+```
+docker rm $(docker ps -a -f status=exited -q)
+```   
 remove all containers:  
-`docker stop $(docker ps -a -q)`  
-`docker rm $(docker ps -a -q)`  
-
+```
+docker stop $(docker ps -a -q)
+```  
+```
+docker rm $(docker ps -a -q)
+```  
 remove container after exit:  
-`docker run --rm [image_name]`  
-  
+```
+docker run --rm [image_name]
+```    
 ## stop containers
-`docker stop [container ID]`  
-
+```
+docker stop [container ID]
+```  
 or `ctrl+D` inside container.  
 
 ## open multiple command lines of same container
-`docker exec -it <container> bash`
-
+```
+docker exec -it <container> bash
+```
 ## connect display --- mount host storage to container storage
-`docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw --mount type=bind,source=$HOME,target=/mounted ros_clearpath`
+```
+docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw --mount type=bind,source=$HOME,target=/mounted ros_clearpath
+```
