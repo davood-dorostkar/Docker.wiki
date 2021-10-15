@@ -1,0 +1,102 @@
+## setup docker
+```
+sudo apt-get update
+```
+```
+sudo apt-get install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+```
+``` 
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+```
+```
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+```
+sudo apt-get update
+```
+```
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+```
+verify installation:
+```
+sudo docker run hello-world
+```
+
+to get an ubuntu container:
+```
+sudo docker run -it ubuntu:focal
+```  
+this automatically pulls container. if not use:  
+```
+sudo docker pull ubuntu:xenial
+```  
+  
+> you need VPN to pull docker containders.  
+  
+## run docker as admin
+`sudo chmod 777 /var/run/docker.socket`
+
+## permanent permission
+go to `/usr/lib/tmpfiles.d/home.conf`, place a comment before the line `q /srv 0755 - - -`  
+
+## commit
+`docker commit [container id] [new image name]`  
+
+> it creates a new image with "new image name". if you enter an existing name, it is overwritten.  
+  
+## save
+`docker save [image name] > [new_file.tar]`  
+
+or for more compression:  
+`docker save [image name] | gzip > [new_file.tar.gz]`  
+> you should save it somewhere else like: /home/davood/Desktop/
+
+## lists
+show images lists:  
+`docker images`  
+  
+show running containers lists:  
+`docker ps`  
+show all existing containers:  
+`docker ps -a`  
+  
+## load
+`docker load < [image file.tar.gz]`  
+  
+## run
+`docker run -it [image name]`  
+  
+## removes 
+remove images:  
+`docker rmi [image name] -f`  
+
+remove all images:  
+`docker rmi $(docker images -a -q)`
+  
+remove all stopped containers:   
+`docker rm $(docker ps -a -f status=exited -q)`   
+   
+remove all containers:  
+`docker stop $(docker ps -a -q)`  
+`docker rm $(docker ps -a -q)`  
+
+remove container after exit:  
+`docker run --rm [image_name]`  
+  
+## stop containers
+`docker stop [container ID]`  
+
+or `ctrl+D` inside container.  
+
+## open multiple command lines of same container
+`docker exec -it <container> bash`
+
+## connect display --- mount host storage to container storage
+`docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw --mount type=bind,source=$HOME,target=/mounted ros_clearpath`
