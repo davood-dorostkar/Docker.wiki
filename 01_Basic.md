@@ -125,11 +125,11 @@ or `ctrl+D` inside container.
 ```
 docker stop $(docker ps -aq)
 ``` 
-## open multiple command lines of same container
+## Open multiple command lines of same container
 ```
 docker exec -it <container> bash
 ```
-## connect display --- mount host storage to container storage
+## Connect display
 ```
 docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw [image name]
 ```
