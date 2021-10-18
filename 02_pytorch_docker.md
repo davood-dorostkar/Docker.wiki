@@ -8,8 +8,11 @@ then:
 ```
 docker build --tag pytorch1.8:cuda11.1_cudnn8.0.5_py3.8 .
 ```
-
-## Setup manually (recommended)
+# Manual(recommended)
+```
+docker run -it --rm --name pytorch 
+```
+## Setup Python
 Setup python and pip:
 ```
 apt update
@@ -23,4 +26,18 @@ apt install python3.8
 python is in the apt official repo, but if you have problems use:
 ```
 add-apt-repository ppa:deadsnakes/ppa
+```
+commit the docker image:
+```
+docker commit pytorch pytorch:cuda11.1_python3.8.10
+```
+## Install PyTorch
+download and install:
+```
+pip install torch==1.8.0+cu111 torchvision==0.9.0+cu111 torchaudio==0.8.0 -f https://download.pytorch.org/whl/torch_stable.html
+```
+if have problems downloading, you can:
+```
+wget https://download.pytorch.org/whl/cu111/torch-1.8.0%2Bcu111-cp38-cp38-linux_x86_64.whl
+pip install torch-1.8.0+cu111-cp38-cp38-linux_x86_64.whl
 ```
