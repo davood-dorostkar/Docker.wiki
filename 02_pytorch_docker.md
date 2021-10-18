@@ -9,8 +9,13 @@ then:
 docker build --tag pytorch1.8:cuda11.1_cudnn8.0.5_py3.8 .
 ```
 # Manual(recommended)
+get cuda docker:
 ```
-docker run -it --rm --name pytorch 
+docker pull nvidia/cuda:11.1.1-base-ubuntu20.04
+```
+run it:
+```
+docker run -it --rm --name pytorch nvidia/cuda
 ```
 ## Setup Python
 Setup python and pip:
