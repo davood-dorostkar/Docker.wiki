@@ -122,9 +122,22 @@ docker exec -it <container> bash
 ```
 ## connect display --- mount host storage to container storage
 ```
-docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw --mount type=bind,source=$HOME,target=/mounted ros_clearpath
+docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw [image name]
 ```
-
+## Mount directory:
+if host is linux:
+```
+docker run --mount type=bind,source=$HOME/path_to_dir,target=/destFolder [image name]
+```
+if host is windows:
+```
+docker run --mount type=bind,source=d:/path_to_dir,target=/destFolder [image name]
+```
+using volume method:
+```
+docker run -v d:/data:/data alpine
+```
+### Activate GPU
 ```
 Run! docker run --gpus all -it --rm --ipc=host -v /home/steeve/Data:/workspace/data
 ```
