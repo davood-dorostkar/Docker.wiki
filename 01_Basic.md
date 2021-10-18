@@ -42,12 +42,8 @@ sudo docker pull ubuntu:xenial
   
 ## run docker as admin
 ```
-sudo chmod 777 /var/run/docker.socket
+sudo chmod 777 /var/run/docker.sock
 ```
-
-## permanent permission
-go to `/usr/lib/tmpfiles.d/home.conf`, place a comment before the line `q /srv 0755 - - -`  
-
 ## commit
 ```
 docker commit [container id] [new image name]
@@ -121,7 +117,7 @@ docker run --rm [image_name]
 docker stop [container ID]
 ```  
 or `ctrl+D` inside container.  
-## stop all containers:
+stop all containers:
 ```
 docker stop $(docker ps -aq)
 ``` 
