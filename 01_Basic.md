@@ -83,44 +83,48 @@ show running containers lists:
 ```
 docker ps
 ```  
-show all existing containers:  
+show all existing containers (running and not running):  
 ```
 docker ps -a
 ``` 
+show all existing containers IDs:
+```
+docker ps -aq
+```
 ## run
 ```
 docker run -it [image name]
 ```  
 ## removes 
-remove images:  
+remove images (force):  
 ```
 docker rmi [image name] -f
 ```  
 remove all images:  
 ```
-docker rmi $(docker images -a -q)
+docker rmi $(docker images -aq)
 ```  
-remove all stopped containers:   
+remove all stopped containers (force):   
 ```
-docker rm $(docker ps -a -f status=exited -q)
+docker rm -f $(docker ps -aq status=exited)
 ```   
 remove all containers:  
 ```
-docker stop $(docker ps -a -q)
-```  
-```
-docker rm $(docker ps -a -q)
+docker rm $(docker ps -aq)
 ```  
 remove container after exit:  
 ```
 docker run --rm [image_name]
 ```    
-## stop containers
+## stop containers 
 ```
 docker stop [container ID]
 ```  
 or `ctrl+D` inside container.  
-
+## stop all containers:
+```
+docker stop $(docker ps -aq)
+``` 
 ## open multiple command lines of same container
 ```
 docker exec -it <container> bash
