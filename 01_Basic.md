@@ -51,6 +51,7 @@ go to `/usr/lib/tmpfiles.d/home.conf`, place a comment before the line `q /srv 0
 ## commit
 ```
 docker commit [container id] [new image name]
+docker commit cuda cuda:new_tag
 ``` 
 > it creates a new image with "new image name". if you enter an existing name, it is overwritten.  
   
