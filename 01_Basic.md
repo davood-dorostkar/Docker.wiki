@@ -58,13 +58,22 @@ docker commit cuda cuda:new_tag
 ## save
 ```
 docker save [image name] > [new_file.tar]
+or
+docker save -o [new_file.tar] [image name] (for platform compatibility)
 ```  
 or for more compression:  
 ```
 docker save [image name] | gzip > [new_file.tar.gz]
+or
+docker save -o [new_file.tar] [image name] | gzip (not sure if it works)
 ```
 > you should save it somewhere else like: /home/davood/Desktop/
-
+## load
+```
+docker load < [image file.tar.gz]
+or
+docker load -i [image file] 
+``` 
 ## lists
 show images lists:  
 ```
@@ -77,11 +86,7 @@ docker ps
 show all existing containers:  
 ```
 docker ps -a
-```
-## load
-```
-docker load < [image file.tar.gz]
-```  
+``` 
 ## run
 ```
 docker run -it [image name]
