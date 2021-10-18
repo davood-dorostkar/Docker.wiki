@@ -123,3 +123,7 @@ docker exec -it <container> bash
 ```
 docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw --mount type=bind,source=$HOME,target=/mounted ros_clearpath
 ```
+
+```
+Run! docker run --gpus all -it --rm --ipc=host -v /home/steeve/Data:/workspace/data
+```
