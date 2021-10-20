@@ -55,27 +55,27 @@ docker commit cuda cuda:new_tag
   
 ## save
 ```
-docker save [image name] > [new_file.tar]
+docker save IMAGE_ID > NEW_IMAGE.tar
 or
-docker save -o [new_file.tar] [image name] (for platform compatibility)
+docker save -o NEW_IMAGE.tar IMAGE_ID (for platform compatibility)
 ```  
 or for more compression:  
 ```
-docker save [image name] | gzip > [new_file.tar.gz]
+docker save IMAGE_ID | gzip > NEW_IMAGE.tar.gz
 or
-docker save -o [new_file.tar] [image name] | gzip (not sure if it works)
+docker save -o NEW_IMAGE.tar IMAGE_ID | gzip (not sure if it works)
 ```
 > you should save it somewhere else like: /home/davood/Desktop/
 ## load
 ```
-docker load < [image file.tar.gz]
+docker load < IMAGE_FILE.tar.gz
 or
-docker load -i [image file] 
+docker load -i IMAGE_FILE.tar
 ``` 
 ## lists
 show images lists:  
 ```
-docker images
+docker image ls
 ```   
 show running containers lists:  
 ```
@@ -91,12 +91,12 @@ docker ps -aq
 ```
 ## run
 ```
-docker run -it [image name]
+docker run -it IMAGE_ID
 ```  
 ## removes 
 remove images (force):  
 ```
-docker rmi [image name] -f
+docker rmi -f IMAGE_ID
 ```  
 remove all images:  
 ```
@@ -112,11 +112,11 @@ docker rm $(docker ps -aq)
 ```  
 remove container after exit:  
 ```
-docker run --rm [image_name]
+docker run --rm IMAGE_ID
 ```    
 ## stop containers 
 ```
-docker stop [container ID]
+docker stop CONTAINER_ID
 ```  
 or `ctrl+D` inside container.  
 stop all containers:
@@ -125,35 +125,52 @@ docker stop $(docker ps -aq)
 ``` 
 ## Open multiple command lines of same container
 ```
-docker exec -it <container> bash
+docker exec -it CONTAINER_ID bash
 ```
 ## Connect display
 ```
-docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw [image name]
+docker run  -it -e DISPLAY=$DISPLAY  -v /tmp/.X11-unix:/tmp/.X11-unix:rw IMAGE_ID
 ```
 ## Mount directory:
 if host is linux:
 ```
-docker run --mount type=bind,source=$HOME/path_to_dir,target=/destFolder [image name]
+docker run --mount type=bind,source=$HOME/path_to_dir,target=/destFolder IMAGE_ID
 ```
 if host is windows:
 ```
-docker run --mount type=bind,source=d:/path_to_dir,target=/destFolder [image name]
+docker run --mount type=bind,source=d:/path_to_dir,target=/destFolder IMAGE_ID
 ```
 using volume method:
 ```
-docker run -v d:/data:/data alpine
+docker run -v d:/data:/data alpine IMAGE_ID
 ```
 ## Activate GPU
 ```
-docker run --gpus all -it --rm --ipc=host 
+docker run --gpus all -it --rm --ipc=host IMAGE_ID
 ```
 ## Open in specific directory
 ```
-docker run -w="/dir"
+docker run -w="/dir" IMAGE_ID
 ```
 ## Names
 random names are assigned to containers on start, to give container a specific name (you can use it later, instead of ID):
 ```
-docker run --name CONTAINER_NAME
+docker run --name new_name IMAGE_ID
+```
+## Ports
+```
+docker run -p 8080:3000/tcp IMAGE_ID ([container port:host port])
+```
+expose all ports:
+```
+docker run -P IMAGE_ID
+```
+## Entrypoints
+entrypoints are default app to run on start. to change it:
+```
+docker run -it --entrypoint /bin/bash IMAGE_ID
+```
+to reset it:
+```
+docker run -it --entrypoint="" IMAGE_ID
 ```
