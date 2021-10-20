@@ -146,5 +146,5 @@ docker run -v d:/data:/data alpine
 ```
 ### Activate GPU
 ```
-Run! docker run --gpus all -it --rm --ipc=host -v /home/steeve/Data:/workspace/data
+docker run --gpus all -it --rm --ipc=host 
 ```
