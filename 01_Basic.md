@@ -144,7 +144,16 @@ using volume method:
 ```
 docker run -v d:/data:/data alpine
 ```
-### Activate GPU
+## Activate GPU
 ```
 docker run --gpus all -it --rm --ipc=host 
+```
+## Open in specific directory
+```
+docker run -w="/dir"
+```
+## Names
+random names are assigned to containers on start, to give container a specific name (you can use it later, instead of ID):
+```
+docker run --name CONTAINER_NAME
 ```
