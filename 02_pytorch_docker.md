@@ -1,14 +1,9 @@
-## With Dockerfile
-open poweshell as admin <br>
-go to the `Dockerfile` location
+# 1. Use PyTorch docker (Most Recommended)
+get compatible docker image with your system's CUDA/GPU Driver installation:
 
-Use this docker file:
-[Dockerfile](https://github.com/davood-dorostkar/Docker/blob/main/pytorch/Dockerfile) <br>
-then:
-```
-docker build --tag pytorch1.8:cuda11.1_cudnn8.0.5_py3.8 .
-```
-# Manual(recommended)
+[Link](https://hub.docker.com/r/pytorch/pytorch/tags)
+
+# 2. Manual
 get cuda docker:
 ```
 docker pull nvidia/cuda:11.1.1-base-ubuntu20.04
@@ -46,3 +41,14 @@ if have problems downloading, you can:
 wget https://download.pytorch.org/whl/cu111/torch-1.8.0%2Bcu111-cp38-cp38-linux_x86_64.whl
 pip install torch-1.8.0+cu111-cp38-cp38-linux_x86_64.whl
 ```
+# 3. With Dockerfile (least Recommended)
+open poweshell as admin <br>
+go to the `Dockerfile` location
+
+Use this docker file:
+[Dockerfile](https://github.com/davood-dorostkar/Docker/blob/main/pytorch/Dockerfile) <br>
+then:
+```
+docker build --tag pytorch1.8:cuda11.1_cudnn8.0.5_py3.8 .
+```
+
