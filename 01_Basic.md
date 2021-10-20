@@ -43,7 +43,9 @@ sudo docker pull ubuntu:xenial
 ## run docker as admin
 ```
 sudo chmod 777 /var/run/docker.sock
+sudo nano /usr/lib/tmpfiles.d/home.conf
 ```
+then comment out the line `q /srv 0755 - - -`
 ## commit
 ```
 docker commit [container id] [new image name]
