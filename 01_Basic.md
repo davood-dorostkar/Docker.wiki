@@ -48,7 +48,8 @@ sudo nano /usr/lib/tmpfiles.d/home.conf
 then comment out the line `q /srv 0755 - - -`
 ## commit
 ```
-docker commit [container id] [new image name]
+docker commit CONTAINER_ID_OR_NAME NEW_IMAGE
+for example
 docker commit cuda cuda:new_tag
 ``` 
 > it creates a new image with "new image name". if you enter an existing name, it is overwritten.  
