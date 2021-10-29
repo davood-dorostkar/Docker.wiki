@@ -43,6 +43,10 @@ sudo docker pull ubuntu:xenial
 ## run docker as admin
 ```
 sudo chmod 777 /var/run/docker.sock
+sudo chown davood /var/run/docker.sock
+```
+this might be redundant:
+```
 sudo nano /usr/lib/tmpfiles.d/home.conf
 ```
 then comment out the line `q /srv 0755 - - -`
