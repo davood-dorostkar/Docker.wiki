@@ -101,6 +101,10 @@ remove images (force):
 ```
 docker rmi -f IMAGE_ID
 ```  
+if could not remove image, use name and tag:
+```
+docker rmi name:tag
+```
 remove all images:  
 ```
 docker rmi $(docker images -aq)
@@ -117,6 +121,10 @@ remove container after exit:
 ```
 docker run --rm IMAGE_ID
 ```    
+clean up docker space off unused items:
+```
+docker system prune --volumes
+```
 ## stop containers 
 ```
 docker stop CONTAINER_ID
