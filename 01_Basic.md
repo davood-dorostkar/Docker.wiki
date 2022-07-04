@@ -129,6 +129,10 @@ clean up docker space off unused items:
 ```
 docker system prune --volumes
 ```
+remove all dangling(without tag) images:
+```
+docker system prune 
+```
 ## stop containers 
 ```
 docker stop CONTAINER_ID
