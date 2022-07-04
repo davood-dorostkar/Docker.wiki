@@ -45,7 +45,7 @@ set-variable -name DISPLAY -value 10.11.128.118:0.0
 ```
 docker run -it --rm -e DISPLAY=$DISPLAY ubuntu:vscode
 ```
-8. If the application not start, use `--no-sandboxing` flag:
+8. If the application not start, use `--no-sandbox` flag:
 ```
-code --no-sandboxing
+code --no-sandbox
 ```
