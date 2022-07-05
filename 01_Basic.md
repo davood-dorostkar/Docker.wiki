@@ -1,3 +1,10 @@
+## Get images from DockerHub
+```
+docker pull ubuntu
+```
+```
+docker pull ubuntu:xenial
+```
 ## setup docker
 ```
 sudo apt-get update
