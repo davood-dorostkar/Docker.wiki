@@ -61,6 +61,7 @@ docker commit cuda cuda:new_tag
 > it creates a new image with "new image name". if you enter an existing name, it is overwritten.  
   
 ## save
+> Using image ID removes name and tag, instead use `REPOSITOTY:TAG` instead of ID.
 ```
 docker save IMAGE_ID > NEW_IMAGE.tar
 or
