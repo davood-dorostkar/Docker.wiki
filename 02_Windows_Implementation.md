@@ -39,7 +39,7 @@ ipconfig
 
 6. Set display IP:
 ```
-set-variable -name DISPLAY -value 10.11.128.118:0.0
+set-variable -name DISPLAY -value 172.22.0.1:0.0
 ```
 7. Start container:
 ```
