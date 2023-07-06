@@ -123,7 +123,7 @@ docker rmi $(docker images -aq)
 ```  
 remove all stopped containers (force):   
 ```
-docker rm -f $(docker ps -aq status=exited)
+docker rm -f $(docker ps -aq --filter status=exited)
 ```   
 remove all containers:  
 ```
