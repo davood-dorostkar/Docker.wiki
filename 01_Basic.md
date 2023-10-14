@@ -201,3 +201,28 @@ to reset it:
 ```
 docker run -it --entrypoint="" IMAGE_ID
 ```
+## sudo priviledges
+1. add a regular user
+```
+useradd davood
+```
+2. give him a passwrod
+```
+passwd davood
+```
+3. install sudo
+```
+apt-get update && apt-get install -y sudo
+```
+4. add user to sudo group
+```
+usermod -aG sudo davood
+```
+5. switch to user
+```
+su davood
+```
+now you can use sudo 
+```
+sudo apt update
+```
