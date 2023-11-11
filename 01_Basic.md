@@ -226,3 +226,11 @@ now you can use sudo
 ```
 sudo apt update
 ```
+## Status
+```
+docker network ls
+
+docker volume ls
+
+docker volume inspect <volume>
+```
