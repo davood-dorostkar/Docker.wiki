@@ -70,15 +70,11 @@ docker commit cuda cuda:new_tag
 ## save
 > Using image ID removes name and tag, instead use `REPOSITOTY:TAG` instead of ID.
 ```
-docker save IMAGE_ID > NEW_IMAGE.tar
-or
 docker save -o NEW_IMAGE.tar IMAGE_ID (for platform compatibility)
 ```  
 or for more compression:  
 ```
 docker save IMAGE_ID | gzip > NEW_IMAGE.tar.gz
-or
-docker save -o NEW_IMAGE.tar IMAGE_ID | gzip (not sure if it works)
 ```
 > you should save it somewhere else like: /home/davood/Desktop/
 ## load
@@ -210,9 +206,9 @@ useradd davood
 ```
 passwd davood
 ```
-3. install sudo
+3. as root
 ```
-apt-get update && apt-get install -y sudo
+apt update && apt install -y sudo
 ```
 4. add user to sudo group
 ```
@@ -233,4 +229,6 @@ docker network ls
 docker volume ls
 
 docker volume inspect <volume>
+
+docker inspect <image>
 ```
