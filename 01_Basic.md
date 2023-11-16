@@ -237,3 +237,7 @@ docker inspect <image>
 docker start  <container> # restart it in the background
 docker attach <container> # reattach the terminal & stdin
 ```
+## rename existing image
+```
+docker tag <Image-ID> <desired_Name:Tag>
+```
