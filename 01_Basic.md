@@ -232,3 +232,8 @@ docker volume inspect <volume>
 
 docker inspect <image>
 ```
+## Re-run container
+```
+docker start  <container> # restart it in the background
+docker attach <container> # reattach the terminal & stdin
+```
