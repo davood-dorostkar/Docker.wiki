@@ -54,3 +54,42 @@ services:
     environment:
       initial_root_password = '${ROOT_PASSWORD}'
 ```
+or add your env file to compose:
+```
+    env_file:
+      - .env
+```
+## Compose file attributes
+```yaml
+version: "3.7"
+
+services:
+  gunicorn:
+    user: "root"
+
+    build:
+      context: .
+    build:
+      context: contextPath
+      dockerfile: Dockerfile
+    image: mjxu96/carlaviz:0.9.13
+    container_name: django
+
+    volumes:
+      - ./static:/app/static:rw
+
+    env_file:
+      - .env
+    environment:
+      - HOST_IP=localhost
+      - SERVER_IP=localhost
+      - SERVER_PORT=2000
+
+    network_mode: host
+    ports:
+      - "8000:8000"
+
+    tty: true
+    stdin_open: true
+    entrypoint: /app/entrypoint.sh
+```
