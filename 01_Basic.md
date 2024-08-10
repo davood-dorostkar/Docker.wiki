@@ -197,6 +197,10 @@ to reset it:
 ```
 docker run -it --entrypoint="" IMAGE_ID
 ```
+one time overriding image entrypoint and command:
+```
+docker run -it --rm <IMAGE> /bin/bash
+```
 ## sudo priviledges
 1. add a regular user
 ```
@@ -240,4 +244,8 @@ docker attach <container> # reattach the terminal & stdin
 ## rename existing image
 ```
 docker tag <Image-ID> <desired_Name:Tag>
+```
+## Copy files from a container
+```
+docker cp <CONTAINER>:<PATH> <HOST_PATH>
 ```
