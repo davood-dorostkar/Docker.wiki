@@ -59,6 +59,11 @@ or add your env file to compose:
     env_file:
       - .env
 ```
+## Run specific compose file
+you can use this flag with other compose commands as well.
+```
+docker-compose -f <PATH>.yaml up
+```
 ## Compose file attributes
 ```yaml
 version: "3.7"
