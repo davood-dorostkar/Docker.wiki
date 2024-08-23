@@ -41,24 +41,6 @@ docker-compose ps --services --filter "status=running"
 
 docker-compose logs -f -t
 ```
-## Environment variables
-docker-compose automatically recognized env files. make a `.env` file besides your `compose` file and define variables like:
-```yaml
-ROOT_PASSWORD=XXXXXXXXXX
-```
-then use the variable in your compose file:
-```yaml
-version: "3.8"
-services:
-  myserver:
-    environment:
-      initial_root_password = '${ROOT_PASSWORD}'
-```
-or add your env file to compose:
-```
-    env_file:
-      - .env
-```
 ## Run specific compose file
 you can use this flag with other compose commands as well.
 ```
