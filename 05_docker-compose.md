@@ -97,6 +97,7 @@ services:
      - **Syntax:** `key: &anchor-name` (e.g., `x-environment: &common-env`).
    - **References (`*`)**: Used to reference the defined anchor elsewhere in the file.
      - **Syntax:** `<<: [*anchor-name]` (e.g., `<<: [*common-env]`).
+   - **Custom Secions (`x-`)**: docker compose ignores the sections starting with `x-` as part of the services; ideal for defining a reusable secion.
 
 3. **Custom Definitions:**
    - You can define multiple reusable configurations under a single custom section prefixed with `x-`.
