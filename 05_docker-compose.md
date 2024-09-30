@@ -1,4 +1,12 @@
 ## Install
+you can use the native and newer version of docker compose (docker compose) or use the standalone and older version (docker-compose). I recommend the newer version for some reasons. it works better and is more compatible in some scenarios. the native version is automatically installed using the main docker installer (either by docker engine or by docker.io).
+
+to install the native one:
+```sh
+apt install docker.io
+# or use official docker instructions
+```
+to install the standalone version:
 ```bash
 apt install docker-compose
 ```
@@ -80,3 +88,47 @@ services:
     stdin_open: true
     entrypoint: /app/entrypoint.sh
 ```
+## Define Reusable Secions
+1. **Purpose:**
+   - Custom sections allow for better organization and reuse of configurations in a Docker Compose file, making it easier to maintain and read.
+
+2. **YAML Anchors and References:**
+   - **Anchors (`&`)**: Used to define a reusable configuration block.
+     - **Syntax:** `key: &anchor-name` (e.g., `x-environment: &common-env`).
+   - **References (`*`)**: Used to reference the defined anchor elsewhere in the file.
+     - **Syntax:** `<<: [*anchor-name]` (e.g., `<<: [*common-env]`).
+
+3. **Custom Definitions:**
+   - You can define multiple reusable configurations under a single custom section prefixed with `x-`.
+   - Each section can contain different configurations (e.g., environment variables, volumes) and assign them unique anchor names.
+
+4. **Example Structure:**
+   ```yaml
+   x-environment:
+     &common-env
+     environment:
+       - POSTGRES_USER=admin
+       - POSTGRES_PASSWORD=secret
+       - POSTGRES_DB=my_database
+
+   x-volumes:
+     &db-volumes
+     volumes:
+       - db_data:/var/lib/postgresql/data
+
+     &log-volumes
+     volumes:
+       - logs_data:/var/logs
+
+     &backup-volumes
+     volumes:
+       - backup_data:/backups
+
+   services:
+     postgres:
+       image: postgres:13
+       container_name: postgres_db
+       <<: [*common-env, *db-volumes, *log-volumes]
+       ports:
+         - "5432:5432"
+   ```
