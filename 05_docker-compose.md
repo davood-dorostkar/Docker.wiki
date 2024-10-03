@@ -133,3 +133,32 @@ services:
        ports:
          - "5432:5432"
    ```
+## Define network with custom IP range
+you can define a network range and attach your containers to that custom network. 
+
+>the first IP (`192.168.32.1`) is normally acquired by the host machine.
+
+```yaml
+services:
+  service1:
+    image: ubuntu
+    networks:
+      custom_network:
+        ipv4_address: 192.168.32.2
+
+
+  service2:
+    image: ubuntu
+    networks:
+      custom_network:
+        ipv4_address: 192.168.32.3
+    
+
+networks:
+  custom_network:
+    name: custom_network
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.32.0/24
+```
