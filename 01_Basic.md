@@ -171,6 +171,18 @@ docker run -v d:/data:/data alpine IMAGE_ID
 ```
 docker run --gpus all -it --rm --ipc=host IMAGE_ID
 ```
+or in compose:
+```yaml
+    runtime: nvidia
+    deploy:
+        resources:
+            reservations:
+                devices:
+                    - driver: nvidia
+                      count: all
+                      capabilities:
+                          - gpu
+```
 ## Open in specific directory
 ```
 docker run -w="/dir" IMAGE_ID
@@ -248,4 +260,20 @@ docker tag <Image-ID> <desired_Name:Tag>
 ## Copy files from a container
 ```
 docker cp <CONTAINER>:<PATH> <HOST_PATH>
+```
+## Docker network
+to add a valid and "UP" network interface to a container while it doesn't connect to the internet add this to compose:
+```yaml
+services:
+  myservice:
+    networks:
+      - fake_net
+
+networks:
+  fake_net:
+    driver: bridge
+    internal: true  
+    ipam:
+      config:
+        - subnet: 192.168.100.0/24 
 ```
